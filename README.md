@@ -31,3 +31,8 @@ Privacy: `noindex, nofollow` remains in the HTML but does not restrict public ac
 ## November 2026 update (v21)
 
 Added 22 reviewed construction photos (cistern excavation, exterior paint, upper-level rooms, architects walkthrough) in `assets/images/november-2026/`. All gallery captions are bilingual; existing media is preserved. No GPS/EXIF metadata is included in the web-optimized copies.
+
+## Version 22 (caption review + staircase)
+- Applies Hank’s corrections to 21 retained November photos; removes IMG_0104 as requested.
+- Adds IMG_8308 and IMG_8312, documenting the steel staircase assembly in front of the stone wall, under Interior Progress.
+- English and Spanish captions updated. All images remain separate files.
