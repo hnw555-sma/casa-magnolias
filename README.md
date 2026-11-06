@@ -27,3 +27,7 @@ Privacy: `noindex, nofollow` remains in the HTML but does not restrict public ac
 - Retains the October 22 bedroom and sala flooring photos from Version 19 in Interior Progress.
 - Videos use the native HTML5 player (click to play; no autoplay).
 - All files in this archive should be uploaded preserving directory structure; the `CNAME` should remain in the repository.
+
+## November 2026 update (v21)
+
+Added 22 reviewed construction photos (cistern excavation, exterior paint, upper-level rooms, architects walkthrough) in `assets/images/november-2026/`. All gallery captions are bilingual; existing media is preserved. No GPS/EXIF metadata is included in the web-optimized copies.
