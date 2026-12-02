@@ -1,13 +1,38 @@
+#!/usr/bin/env python3
+"""Verify Casa Magnolias V23 before uploading to GitHub Pages. Run: python tools/validate.py"""
 from pathlib import Path
-import re,sys
-base=Path(__file__).resolve().parents[1]
-html=(base/'index.html').read_text(encoding='utf-8')
-refs=re.findall(r'(?:src|href)=["\']((?:assets/|css/|js/)[^"\']+)',html)
-for js in (base/'js').glob('*.js'):
-    refs+=re.findall(r"assets/images/[a-zA-Z0-9_.-]+",js.read_text(encoding='utf-8'))
-missing=sorted(set(ref for ref in refs if not (base/ref).is_file()))
-print(f'{len(refs)} local references checked; {len(missing)} missing')
-if missing:print('\n'.join(missing));sys.exit(1)
-assert 'noindex' in html
-assert not re.search(r'data:image/[^;]+;base64,',html)
-print('PASS')
+from PIL import Image
+import json, re, sys
+root=Path(__file__).resolve().parents[1]
+html=(root/'index.html').read_text('utf-8')
+raw=(root/'js/gallery-data.js').read_text('utf-8')
+match=re.search(r'window\.CASA_DATA\s*=\s*(\{.*\});\s*$',raw,re.S)
+assert match,'gallery-data.js must contain window.CASA_DATA JSON'
+data=json.loads(match.group(1))
+assets=[]
+for group in ('photos','slides','plans'):
+ for item in data[group]: assets.append(item['src'])
+for item in data['journey']: assets.append(item['image'])
+assets+=re.findall(r'<source\s+src="([^"]+)"',html)
+assets+=re.findall(r'poster="([^"]+)"',html)
+assets+=re.findall(r'<link\s+rel="stylesheet"\s+href="([^"]+)"',html)
+assets+=re.findall(r'<script\s+src="([^"]+)"',html)
+missing=[name for name in assets if not (root/name).is_file()]
+assert not missing,f'Missing asset references: {missing}'
+assert '<meta name="robots" content="noindex, nofollow, noarchive">' in html,'noindex missing'
+assert (root/'CNAME').read_text().strip()=='casamagnolias.net','CNAME mismatch'
+assert (root/'.nojekyll').is_file(),'.nojekyll missing'
+assert len(data['slides'])==4 and len(data['plans'])==2,'unexpected architectural inventory'
+assert len(data['photos'])==83,'expected 65 original + 18 approved new photos'
+new=[item for item in data['photos'] if item['recent']]
+assert len(new)==18
+assert {p['id'] for p in new}.isdisjoint({'dec-0146','dec-0150','dec-0165','dec-0167'}),'excluded photos accidentally included'
+# Ensure new images are actual files with metadata removed.
+for p in new:
+ with Image.open(root/p['src']) as im:
+  im.verify()
+ with Image.open(root/p['src']) as im:
+  assert not im.getexif(),f'Sensitive EXIF metadata in {p["src"]}'
+assert 'IMG_0162.MOV' not in '\n'.join(assets), 'excluded December video referenced'
+assert (root/'assets/videos/casa-magnolias-construction-montage-v6.mp4').is_file(),'approved montage missing'
+print(f'PASS: {len(data["photos"])} photos (18 newly approved), 4 renderings, 2 plans; {len(set(assets))} distinct local references; 0 missing files; noindex/CNAME intact.')

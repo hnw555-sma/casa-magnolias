@@ -1,38 +1,49 @@
-# Casa Magnolias — Static Website
+# Casa Magnolias — Version 23 (December 2026)
 
-This site is hosted on GitHub Pages with the custom domain `casamagnolias.net`.
+A single-page bilingual construction journal for family and friends at **https://casamagnolias.net**. The site is hosted on **GitHub Pages**.
 
-## Files
-- `index.html` — markup and photo galleries
-- `css/styles.css` — styling
-- `js/site.js` — timeline, renderings and carousel
-- `js/gallery.js` — photo lightbox
-- `js/language.js` — English / Mexican Spanish switch
-- `assets/images/` — the actual image files, extracted from the previously embedded base64 photos
+## What's new
 
-## Update
-To add an image, put an optimized `.webp` or `.jpg` under `assets/images/`, then add a reference in the relevant gallery. **Use relative paths** such as `assets/images/my-photo.webp`.
+- Redesigned navigation: **Home / Our Journey / Gallery / Architectural Vision**.
+- Latest progress section and chronological construction milestones.
+- A unified photo gallery, with category filters, a "Show more" control, and left/right/swipe photo navigation.
+- **18 newly approved photographs** from November 26–December 1, with Hank's **approved English captions** and corresponding Spanish translations.
+- **4 photos explicitly excluded** from the review: IMG_0146, IMG_0150, IMG_0165, and IMG_0167.
+- **No video from the December archive** was included; the previously approved Mexican-guitar construction montage remains.
+- Preserved **65 existing construction photographs**, four architectural renderings, both floor plans, EN/ES switch, `noindex`, `.nojekyll`, and the custom domain `casamagnolias.net`.
 
-Upload the **contents** of this ZIP to the root of the `main` branch. GitHub web upload requires dragging the directories or their contents with their folder hierarchy intact, or use GitHub Desktop to publish the whole folder. Do not upload the ZIP itself.
+## Publish to GitHub
 
-Keep the `CNAME` file in the repository; it points the site at `casamagnolias.net`. GitHub Pages may also recreate it from Settings → Pages → Custom domain.
+1. **Keep a backup** of your currently working V22 site before replacing it.
+2. Extract the V23 ZIP.
+3. In the `hnw555-sma/casa-magnolias` repository, select **Add file → Upload files** and drag in the **contents** of the extracted folder (not the outer folder or ZIP).
+4. Commit the changes to `main`. Existing files with the same names should be updated; ensure subfolders are retained.
+5. Wait for **Actions / Pages** to indicate deployment success, then refresh [casamagnolias.net](https://casamagnolias.net) with **Ctrl+Shift+R**.
+6. Confirm the carousel, EN/ES switch, gallery filters, slideshow arrows, video playback, and plans work on desktop and phone.
 
-## Validation
-Run `python tools/validate.py` from the site root to verify every referenced image, script, and stylesheet exists.
+GitHub Pages' custom domain and HTTPS checkbox are already configured. The `CNAME` file in this ZIP preserves that domain. Do not delete or change the DNS records at Namecheap.
 
-Privacy: `noindex, nofollow` remains in the HTML but does not restrict public access.
+## Site structure
 
-## Version 20
-- Adds a 47.5-second bilingual montage with Mexican guitar accompaniment in `assets/videos/`.
-- Retains the October 22 bedroom and sala flooring photos from Version 19 in Interior Progress.
-- Videos use the native HTML5 player (click to play; no autoplay).
-- All files in this archive should be uploaded preserving directory structure; the `CNAME` should remain in the repository.
+```text
+index.html                  Homepage, navigation and sections
+css/styles.css             Responsive design
+js/gallery-data.js         Photo catalog, bilingual captions, dates, categories and journeys
+js/app.js                  Interactive carousel, filters, language switch and photo viewer
+assets/images/             All rendering, plan and construction images
+assets/images/december-2026/  18 approved new photos (WebP, metadata removed)
+assets/videos/             Previously approved construction montage
+CNAME                      casamagnolias.net
+.nojekyll                   GitHub Pages configuration
+tools/validate.py          Local media-reference and integrity checks
+```
 
-## November 2026 update (v21)
+## Future updates
 
-Added 22 reviewed construction photos (cistern excavation, exterior paint, upper-level rooms, architects walkthrough) in `assets/images/november-2026/`. All gallery captions are bilingual; existing media is preserved. No GPS/EXIF metadata is included in the web-optimized copies.
+- Add optimized images under `assets/images/<month>/` (avoid publishing iPhone originals and embedded GPS metadata).
+- Add a record to `window.CASA_DATA.photos` in `js/gallery-data.js`: stable `id`, relative `src`, approved `en` caption, translated `es` caption, broad date label, `sort` number, category `tags`, and `recent: true` when appropriate.
+- Add three prominent recent photo IDs to `window.CASA_DATA.latest` and, if relevant, update the journey entries.
+- Verify via `python tools/validate.py` and preview in a browser before committing.
+- For security, **do not** include phone numbers, entry codes, alarm layouts, or information you do not want accessible publicly. The `noindex` directive discourages search engines, but does not make the site private.
 
-## Version 22 (caption review + staircase)
-- Applies Hank’s corrections to 21 retained November photos; removes IMG_0104 as requested.
-- Adds IMG_8308 and IMG_8312, documenting the steel staircase assembly in front of the stone wall, under Interior Progress.
-- English and Spanish captions updated. All images remain separate files.
+**Rights:** Architectural renderings are from the developer and the montage uses music sourced separately from Pixabay. Confirm reuse rights before wide public distribution.
