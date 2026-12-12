@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify Casa Magnolias V23 before uploading to GitHub Pages. Run: python tools/validate.py"""
+"""Verify Casa Magnolias V24 before uploading to GitHub Pages. Run: python tools/validate.py"""
 from pathlib import Path
 from PIL import Image
 import json, re, sys
@@ -14,6 +14,12 @@ for group in ('photos','slides','plans'):
  for item in data[group]: assets.append(item['src'])
 for item in data['journey']: assets.append(item['image'])
 assets+=re.findall(r'<source\s+src="([^"]+)"',html)
+for episode in data['walkthroughs']:
+ assets.extend([episode['src'], episode['poster']])
+ assert episode['date'] in episode['id'], 'Episode id must contain date'
+ assert (root/episode['src']).stat().st_size < 25*1024*1024, 'Video exceeds GitHub web upload limit'
+ with Image.open(root/episode['poster']) as cover:
+  cover.verify()
 assets+=re.findall(r'poster="([^"]+)"',html)
 assets+=re.findall(r'<link\s+rel="stylesheet"\s+href="([^"]+)"',html)
 assets+=re.findall(r'<script\s+src="([^"]+)"',html)
@@ -35,4 +41,6 @@ for p in new:
   assert not im.getexif(),f'Sensitive EXIF metadata in {p["src"]}'
 assert 'IMG_0162.MOV' not in '\n'.join(assets), 'excluded December video referenced'
 assert (root/'assets/videos/casa-magnolias-construction-montage-v6.mp4').is_file(),'approved montage missing'
-print(f'PASS: {len(data["photos"])} photos (18 newly approved), 4 renderings, 2 plans; {len(set(assets))} distinct local references; 0 missing files; noindex/CNAME intact.')
+assert 'walkthroughs' in html, 'walkthrough section missing'
+assert data['version']=='24', 'catalog version mismatch'
+print(f'PASS: {len(data["walkthroughs"])} dated walkthrough(s); {len(data["photos"])} photos (18 newly approved), 4 renderings, 2 plans; {len(set(assets))} distinct local references; 0 missing files; noindex/CNAME intact.')

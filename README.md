@@ -1,6 +1,33 @@
-# Casa Magnolias — Version 23 (December 2026)
+# Casa Magnolias — Version 24 (December 11, 2026)
 
 A single-page bilingual construction journal for family and friends at **https://casamagnolias.net**. The site is hosted on **GitHub Pages**.
+
+## Version 24 — December 11 walkthroughs
+
+- Added **Daily Walkthroughs / Recorridos diarios** navigation and a dated video section between Our Journey and Gallery.
+- The first episode is the full December 11 iPhone walkthrough (5:37), presented vertically in its original **9:16 portrait** orientation.
+- Included the reviewed **432 × 768, ~17 MB MP4**, with original ambient sound and no embedded location tags; the 398 MB source is **not** published.
+- Added a video poster from the real walkthrough (stone wall and staircase).
+- Episode list automatically sorts with **newest first**; new episode metadata, including bilingual title, date and description, lives in `js/gallery-data.js` under `walkthroughs`.
+- Kept all previously approved photos, captions, bilingual features, architecture plans/renderings, construction montage, `noindex`, `.nojekyll` and `CNAME`.
+
+## Future daily videos (through the planned December 17 handover)
+
+For each new approved recording:
+
+1. Export a browser-friendly H.264/AAC MP4 in the same **portrait aspect ratio** as captured, remove location metadata, and keep the size under GitHub's browser upload limit (25 MiB/file).
+2. Add the video to `assets/videos/walkthrough-YYYY-MM-DD.mp4` and an optimized poster to `assets/images/walkthroughs/walkthrough-YYYY-MM-DD.webp`.
+3. Append a new item to the `walkthroughs` array in `js/gallery-data.js` with unique `id`, ISO `date`, English/Spanish date/title/description, media paths and duration.
+4. Run `python tools/validate.py`, preview, upload the updated `js/gallery-data.js` and new media files. **Only changed files** need to be uploaded after Version 24 is deployed.
+
+## GitHub publishing
+
+1. Extract this ZIP and upload **its contents** to the root of your `hnw555-sma/casa-magnolias` repository (keep the folder hierarchy).
+2. Commit changes to `main` and confirm the Pages deployment succeeds.
+3. Open `https://casamagnolias.net/?v=24` and refresh using Ctrl+Shift+R if needed.
+4. Test the Walkthroughs navigation, portrait video playback, both languages, photos, and montage.
+
+GitHub Pages is publicly accessible despite the `noindex` instruction. Do not publish security details, door codes, or location metadata in media.
 
 ## What's new
 

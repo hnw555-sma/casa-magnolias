@@ -6,11 +6,12 @@ if(!data) { console.error('Missing photo catalog'); return; }
 const $=id=>document.getElementById(id);
 const translations={
  en:{
-  navHome:'Home',navJourney:'Our Journey',navGallery:'Gallery',navVision:'Architectural Vision',
+  navHome:'Home',navJourney:'Our Journey',navWalkthroughs:'Walkthroughs',navGallery:'Gallery',navVision:'Architectural Vision',
   heroEyebrow:'SAN MIGUEL DE ALLENDE · MÉXICO',heroTitle:'A house becomes <em>our home.</em>',heroDesc:'From the first foundations to the finishing touches, follow our journey building Casa Magnolias.',heroCta:'See the latest progress',
-  latestEyebrow:'THE HOUSE TODAY',latestTitle:'Latest progress',latestDesc:'Fresh from the construction site: new cabinetry, bathrooms, and upper-level finishes.',latestLink:'Explore the newest photos',
+  latestEyebrow:'THE HOUSE TODAY',latestTitle:'Latest progress',latestDesc:'Fresh from the construction site: new cabinetry, bathrooms, and upper-level finishes.',latestLink:'Explore the newest photos',latestVideoLink:'Watch the latest walkthrough',
   storyEyebrow:'OUR NEXT CHAPTER',storyTitle:'A new home, a new chapter.',storyBody:'We’re Hank and Paty. After months of planning, we’re watching our home in San Miguel de Allende take shape. This journal is for friends and family to follow along.',
   journeyEyebrow:'FROM THE GROUND UP',journeyTitle:'Our journey',journeyDesc:'A simple history of the build, from the first concrete pour to rooms coming together.',
+  walkthroughEyebrow:'COUNTDOWN TO HANDOVER',walkthroughTitle:'Daily walkthroughs',walkthroughIntro:'Follow the work day by day as we approach our planned December 17 handover. Newest video first.',walkthroughEpisodeEyebrow:'THE LATEST WALKTHROUGH',walkthroughEpisodesTitle:'All walkthroughs',walkthroughHelp:'Select any date to watch that day’s walkthrough. Videos play only when you press play.',walkthroughCount:n=>`${n} ${n===1?'episode':'episodes'}`,ariaDailyWalkthrough:'Casa Magnolias daily walkthrough',ariaWalkthroughEpisodes:'Walkthrough episodes',
   montageEyebrow:'IN MOTION',montageTitle:'The construction montage',montageDesc:'A short look at how our home has taken shape, accompanied by Mexican guitar music.',videoFallback:'Your browser does not support video playback.',
   galleryEyebrow:'THE PHOTO JOURNAL',galleryTitle:'Construction gallery',galleryDesc:'Every stage in one place. Filter by part of the build and open a photograph to browse.',
   visionEyebrow:'THE ORIGINAL IDEA',visionTitle:'Architectural vision',visionDesc:'The Diamante model renderings and architectural plans that inspired our Casa Magnolias project.',renderingsTitle:'Model renderings',plansTitle:'Floor plans',plansNote:'Architectural drawings from the original project. Click to enlarge.',
@@ -21,11 +22,12 @@ const translations={
   skip:'Skip to content',menu:'Open menu',
  },
  es:{
-  navHome:'Inicio',navJourney:'Nuestra historia',navGallery:'Galería',navVision:'Proyecto arquitectónico',
+  navHome:'Inicio',navJourney:'Nuestra historia',navWalkthroughs:'Recorridos diarios',navGallery:'Galería',navVision:'Proyecto arquitectónico',
   heroEyebrow:'SAN MIGUEL DE ALLENDE · MÉXICO',heroTitle:'Una casa se convierte en <em>nuestro hogar.</em>',heroDesc:'Desde los primeros cimientos hasta los últimos detalles, acompáñanos en la construcción de Casa Magnolias.',heroCta:'Ver los avances recientes',
-  latestEyebrow:'LA CASA HOY',latestTitle:'Últimos avances',latestDesc:'Novedades de la obra: carpintería, baños y acabados de planta alta.',latestLink:'Ver las fotos más recientes',
+  latestEyebrow:'LA CASA HOY',latestTitle:'Últimos avances',latestDesc:'Novedades de la obra: carpintería, baños y acabados de planta alta.',latestLink:'Ver las fotos más recientes',latestVideoLink:'Ver el recorrido más reciente',
   storyEyebrow:'UNA NUEVA ETAPA',storyTitle:'Un nuevo hogar, una nueva etapa.',storyBody:'Somos Hank y Paty. Después de meses de planeación, vemos cómo toma forma nuestra casa en San Miguel de Allende. Compartimos este diario con familiares y amigos.',
   journeyEyebrow:'DESDE LOS CIMIENTOS',journeyTitle:'Nuestra historia',journeyDesc:'Un recorrido por la obra, desde el primer colado de concreto hasta los acabados interiores.',
+  walkthroughEyebrow:'RUMBO A LA ENTREGA',walkthroughTitle:'Recorridos diarios',walkthroughIntro:'Sigue los avances día a día mientras se acerca la entrega prevista para el 17 de diciembre. El video más reciente aparece primero.',walkthroughEpisodeEyebrow:'EL RECORRIDO MÁS RECIENTE',walkthroughEpisodesTitle:'Todos los recorridos',walkthroughHelp:'Selecciona una fecha para ver el recorrido de ese día. Los videos se reproducen solamente cuando presionas reproducir.',walkthroughCount:n=>`${n} ${n===1?'video':'videos'}`,ariaDailyWalkthrough:'Recorrido diario de Casa Magnolias',ariaWalkthroughEpisodes:'Recorridos disponibles',
   montageEyebrow:'LA OBRA EN MOVIMIENTO',montageTitle:'Video del avance de obra',montageDesc:'Un recorrido breve por los avances de nuestra casa, acompañado de guitarra mexicana.',videoFallback:'Tu navegador no admite la reproducción de video.',
   galleryEyebrow:'DIARIO FOTOGRÁFICO',galleryTitle:'Galería de construcción',galleryDesc:'Todas las etapas en un solo lugar. Filtra por tipo de trabajo y abre cualquier fotografía para recorrer la galería.',
   visionEyebrow:'LA IDEA ORIGINAL',visionTitle:'Proyecto arquitectónico',visionDesc:'Los renders del modelo Diamante y los planos arquitectónicos que dieron origen a Casa Magnolias.',renderingsTitle:'Renders del modelo',plansTitle:'Planos arquitectónicos',plansNote:'Planos del proyecto original. Haz clic para ampliarlos.',
@@ -39,6 +41,7 @@ const filters=[['all','filterAll'],['recent','filterRecent'],['structure','filte
 const sorted=data.photos.slice().sort((a,b)=>(b.sort||0)-(a.sort||0));
 let locale='en';
 try { locale=localStorage.getItem('casa-magnolias-language')==='es'?'es':'en'; } catch(_){}
+let activeWalkthroughId=null;
 let filter='all', visibleCount=16, heroIndex=0, lightboxItems=[], lightboxIndex=0, lightboxSource=null, lastFocus=null;
 const t=key=>translations[locale][key];
 const caption=p=>p[locale]||p.en;
@@ -56,7 +59,7 @@ function updateStatic(){
  document.querySelector('.skip-link').textContent=t('skip');
  document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===locale)));
  $('primaryNav').setAttribute('aria-label',t('ariaNav'));$('heroSlides').setAttribute('aria-label',t('ariaCarousel'));
- $('filters').setAttribute('aria-label',t('ariaGallery'));document.querySelector('video').setAttribute('aria-label',t('ariaVideo'));
+ $('filters').setAttribute('aria-label',t('ariaGallery'));document.querySelector('.montage-panel video').setAttribute('aria-label',t('ariaVideo'));$('dailyWalkthrough').setAttribute('aria-label',t('ariaDailyWalkthrough'));$('walkthroughEpisodes').setAttribute('aria-label',t('ariaWalkthroughEpisodes'));
  $('menuToggle').setAttribute('aria-label',t('menu'));
  [['heroPrev','previous'],['heroNext','next'],['lightboxClose','close'],['lightboxPrev','previous'],['lightboxNext','next']].forEach(([id,key])=>$(id).setAttribute('aria-label',t(key)));
 }
@@ -92,6 +95,36 @@ function renderJourney(){
   copy.append(button);
   const img=new Image();img.src=event.image;img.alt='';img.className='journey-preview';img.loading='lazy';
   row.append(dot,copy,img);$('journeyTimeline').append(row);
+ });
+}
+function renderWalkthroughs(){
+ const episodes=(data.walkthroughs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ const list=$('walkthroughEpisodes'); if(!list)return;
+ list.replaceChildren();
+ $('walkthroughCount').textContent=t('walkthroughCount')(episodes.length);
+ if(!episodes.length){$('walkthroughDate').textContent='';$('walkthroughEpisodeTitle').textContent='';$('walkthroughEpisodeDesc').textContent='';$('walkthroughDuration').textContent='';return;}
+ if(!activeWalkthroughId||!episodes.some(e=>e.id===activeWalkthroughId))activeWalkthroughId=episodes[0].id;
+ const current=episodes.find(e=>e.id===activeWalkthroughId);
+ $('walkthroughDate').textContent=current[locale==='es'?'date_es':'date_en'];
+ $('walkthroughEpisodeTitle').textContent=current[locale==='es'?'title_es':'title_en'];
+ $('walkthroughEpisodeDesc').textContent=current[locale==='es'?'desc_es':'desc_en'];
+ $('walkthroughDuration').textContent=current.duration;
+ const video=$('dailyWalkthrough');
+ if(video.getAttribute('src')!==current.src){
+   video.pause();video.src=current.src;video.poster=current.poster;video.load();
+ }
+ episodes.forEach(ep=>{
+  const selected=ep.id===activeWalkthroughId;
+  const btn=make('button','episode-button'+(selected?' active':''));btn.type='button';btn.setAttribute('aria-pressed',String(selected));
+  const thumb=new Image();thumb.src=ep.poster;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';
+  const words=make('span','episode-words');words.append(make('strong','',ep[locale==='es'?'date_es':'date_en']),make('small','',ep[locale==='es'?'title_es':'title_en']));
+  btn.append(thumb,words,make('span','episode-duration',ep.duration));
+  btn.addEventListener('click',()=>{
+    if(activeWalkthroughId===ep.id)return;
+    activeWalkthroughId=ep.id;renderWalkthroughs();
+    $('dailyWalkthrough').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  });
+  list.append(btn);
  });
 }
 function renderFilters(){
@@ -133,7 +166,7 @@ function renderLightbox(){
 }
 function advanceLightbox(n){if(!lightboxItems.length)return;lightboxIndex=(lightboxIndex+n+lightboxItems.length)%lightboxItems.length;renderLightbox();}
 function closeLightbox(){if($('lightbox').hidden)return;$('lightbox').hidden=true;document.body.style.overflow='';$('lightboxImage').removeAttribute('src');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
-function renderAll(){updateStatic();renderHero();renderLatest();renderJourney();renderFilters();renderGallery();renderVision();renderLightbox();}
+function renderAll(){updateStatic();renderHero();renderLatest();renderJourney();renderWalkthroughs();renderFilters();renderGallery();renderVision();renderLightbox();}
 function setLanguage(value){locale=value;try{localStorage.setItem('casa-magnolias-language',locale);}catch(_){}renderAll();}
 function bind(){
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));

@@ -1,6 +1,8 @@
-/* Version 23 — photo catalog and bilingual captions. Modify this file to add new photos. */
+/* Version 24 — approved photo catalog, bilingual captions, and dated walkthrough episodes.
+   To add a walkthrough: upload a web-ready MP4 and a poster image, then add a new entry to walkthroughs.
+   New episodes automatically appear newest first. */
 window.CASA_DATA = {
-  "version": "23",
+  "version": "24",
   "photos": [
     {
       "id": "archive-001",
@@ -1182,6 +1184,21 @@ window.CASA_DATA = {
       "desc_es": "Los muebles empotrados, los muebles de baño y la terraza de planta alta muestran una casa cada vez más terminada.",
       "image": "assets/images/december-2026/img_0161.webp",
       "filter": "recent"
+    }
+  ],
+  "walkthroughs": [
+    {
+      "id": "walkthrough-2026-12-11",
+      "date": "2026-12-11",
+      "date_en": "December 11, 2026",
+      "date_es": "11 de diciembre de 2026",
+      "title_en": "December 11 — House walkthrough",
+      "title_es": "11 de diciembre — Recorrido de la casa",
+      "desc_en": "A full walkthrough of our home as construction progresses toward the planned December 17 handover.",
+      "desc_es": "Un recorrido completo por nuestra casa mientras avanzan los trabajos para la entrega prevista el 17 de diciembre.",
+      "src": "assets/videos/walkthrough-2026-12-11.mp4",
+      "poster": "assets/images/walkthroughs/walkthrough-2026-12-11.webp",
+      "duration": "5:37"
     }
   ]
 };
