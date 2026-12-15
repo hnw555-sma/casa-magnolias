@@ -1,12 +1,12 @@
-# Casa Magnolias — Version 25 (December 13, 2026)
+# Casa Magnolias — Version 26 (December 14, 2026)
 
 A single-page bilingual construction journal for family and friends at **https://casamagnolias.net**. The site is hosted on **GitHub Pages**.
 
-## Version 25 — December 13 walkthrough added
+## Version 26 — December 14 walkthrough added
 
 - Added **Daily Walkthroughs / Recorridos diarios** navigation and a dated video section between Our Journey and Gallery.
-- Retained the December 11 episode and added the December 13 iPhone walkthrough (3:05), presented vertically in its original **9:16 portrait** orientation.
-- Included the reviewed **432 × 768, ~13.8 MB MP4**, with original ambient sound and no embedded location tags; the 205 MB source is **not** published.
+- Retained the December 11 and 13 episodes and added the December 14 iPhone walkthrough (5:47), presented vertically in its original **9:16 portrait** orientation.
+- Included the reviewed **432 × 768, ~14.4 MB December 14 MP4**, with original ambient sound and no embedded location tags; the original iPhone source is **not** published.
 - Added a poster from the real walkthrough (stone wall and staircase).
 - Episode list automatically sorts with **newest first**; bilingual episode metadata lives in `js/gallery-data.js` under `walkthroughs`.
 - Kept all previously approved photos, captions, bilingual features, architecture plans/renderings, construction montage, `noindex`, `.nojekyll` and `CNAME`.
@@ -18,13 +18,13 @@ For each new approved recording:
 1. Export a browser-friendly H.264/AAC MP4 in the same **portrait aspect ratio** as captured, remove location metadata, and keep the size under GitHub's browser upload limit (25 MiB/file).
 2. Add the video to `assets/videos/walkthrough-YYYY-MM-DD.mp4` and an optimized poster to `assets/images/walkthroughs/walkthrough-YYYY-MM-DD.webp`.
 3. Append a new item to the `walkthroughs` array in `js/gallery-data.js` with unique `id`, ISO `date`, English/Spanish date/title/description, media paths and duration.
-4. Run `python tools/validate.py`, preview, then upload only the changed files for the release. **Only changed files** need to be uploaded after Version 25 is deployed.
+4. Run `python tools/validate.py`, preview, then upload only the changed files for the release. **Only changed files** need to be uploaded after Version 26 is deployed.
 
 ## GitHub publishing
 
 1. Extract this ZIP and upload **its contents** to the root of your `hnw555-sma/casa-magnolias` repository (keep the folder hierarchy).
 2. Commit changes to `main` and confirm the Pages deployment succeeds.
-3. Open `https://casamagnolias.net/?v=25` and refresh using Ctrl+Shift+R if needed.
+3. Open `https://casamagnolias.net/?v=26` and refresh using Ctrl+Shift+R if needed.
 4. Test the Walkthroughs navigation, portrait video playback, both languages, photos, and montage.
 
 GitHub Pages is publicly accessible despite the `noindex` instruction. Do not publish security details, door codes, or location metadata in media.
@@ -36,7 +36,7 @@ GitHub Pages is publicly accessible despite the `noindex` instruction. Do not pu
 - A unified photo gallery, with category filters, a "Show more" control, and left/right/swipe photo navigation.
 - **18 newly approved photographs** from November 26–December 1, with Hank's **approved English captions** and corresponding Spanish translations.
 - **4 photos explicitly excluded** from the review: IMG_0146, IMG_0150, IMG_0165, and IMG_0167.
-- Added the approved December 13 daily walkthrough; the previously approved Mexican-guitar construction montage remains.
+- Added the approved December 14 daily walkthrough; the previously approved Mexican-guitar construction montage remains.
 - Preserved **65 existing construction photographs**, four architectural renderings, both floor plans, EN/ES switch, `noindex`, `.nojekyll`, and the custom domain `casamagnolias.net`.
 
 ## Version 25 deployment checklist
@@ -44,8 +44,8 @@ GitHub Pages is publicly accessible despite the `noindex` instruction. Do not pu
 1. The December 13 video and poster are stored in `assets/videos/` and `assets/images/walkthroughs/`, respectively.
 2. The site catalog, homepage version metadata, and validation script are updated for Version 25.
 3. Commit the changed files to `main` and wait for **Actions / Pages** to indicate deployment success.
-4. Open [casamagnolias.net](https://casamagnolias.net/?v=25) and refresh using **Ctrl+Shift+R** if needed.
-5. Confirm the December 13 episode appears first, the December 11 episode remains available, and both videos play in English and Spanish.
+4. Open [casamagnolias.net](https://casamagnolias.net/?v=26) and refresh using **Ctrl+Shift+R** if needed.
+5. Confirm the December 14 episode appears first, the December 13 and 11 episodes remain available, and all three videos play in English and Spanish.
 
 GitHub Pages' custom domain and HTTPS checkbox are already configured. The `CNAME` file preserves that domain. Do not delete or change the DNS records at Namecheap.
 
