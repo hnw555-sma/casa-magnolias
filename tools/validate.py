@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify Casa Magnolias V26 before uploading to GitHub Pages. Run: python tools/validate.py"""
+"""Verify Casa Magnolias V28 before uploading to GitHub Pages. Run: python tools/validate.py"""
 from pathlib import Path
 from PIL import Image
 import json, re, sys
@@ -44,6 +44,6 @@ for p in new:
 assert 'IMG_0162.MOV' not in '\n'.join(assets), 'excluded December video referenced'
 assert (root/'assets/videos/casa-magnolias-construction-montage-v6.mp4').is_file(),'approved montage missing'
 assert 'walkthroughs' in html, 'walkthrough section missing'
-assert data['version']=='26', 'catalog version mismatch'
-assert len(data['walkthroughs'])==3, 'expected December 11, 13 and 14 walkthroughs'
+assert data['version']=='28', 'catalog version mismatch'
+assert len(data['walkthroughs'])==5, 'expected December 11, 13, 14, 15 and 16 walkthroughs'
 print(f'PASS: {len(data["walkthroughs"])} dated walkthrough(s); {len(data["photos"])} photos (18 newly approved), 4 renderings, 2 plans; {len(set(assets))} distinct local references; 0 missing files; noindex/CNAME intact.')
