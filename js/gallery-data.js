@@ -1,8 +1,8 @@
-/* Version 26 — approved photo catalog, bilingual captions, and dated walkthrough episodes.
+/* Version 28 — approved photo catalog, bilingual captions, and dated walkthrough episodes.
    To add a walkthrough: upload a web-ready MP4 and a poster image, then add a new entry to walkthroughs.
    New episodes automatically appear newest first. */
 window.CASA_DATA = {
-  "version": "26",
+  "version": "28",
   "photos": [
     {
       "id": "archive-001",
@@ -1225,6 +1225,32 @@ window.CASA_DATA = {
       "src": "assets/videos/walkthrough-2026-12-14.mp4",
       "poster": "assets/images/walkthroughs/walkthrough-2026-12-14.webp",
       "duration": "5:47"
+    },
+    {
+      "id": "walkthrough-2026-12-15",
+      "date": "2026-12-15",
+      "date_en": "December 15, 2026",
+      "date_es": "15 de diciembre de 2026",
+      "title_en": "December 15 — House walkthrough",
+      "title_es": "15 de diciembre — Recorrido de la casa",
+      "desc_en": "Two parts of the December 15 walkthrough combined in the approved order, preserving the original sound and portrait orientation.",
+      "desc_es": "Recorrido del 15 de diciembre en dos partes unidas en el orden aprobado, conservando el audio original y la orientación vertical.",
+      "src": "assets/videos/walkthrough-2026-12-15.mp4",
+      "poster": "assets/images/walkthroughs/walkthrough-2026-12-15.webp",
+      "duration": "5:26"
+    },
+    {
+      "id": "walkthrough-2026-12-16",
+      "date": "2026-12-16",
+      "date_en": "December 16, 2026",
+      "date_es": "16 de diciembre de 2026",
+      "title_en": "December 16 — House walkthrough",
+      "title_es": "16 de diciembre — Recorrido de la casa",
+      "desc_en": "The December 16 walkthrough documenting the latest construction finishing work ahead of the planned handover.",
+      "desc_es": "Recorrido del 16 de diciembre que muestra los últimos trabajos de acabados antes de la entrega prevista.",
+      "src": "assets/videos/walkthrough-2026-12-16.mp4",
+      "poster": "assets/images/walkthroughs/walkthrough-2026-12-16.webp",
+      "duration": "3:02"
     }
   ]
 };
